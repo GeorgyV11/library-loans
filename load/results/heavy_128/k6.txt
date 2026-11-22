@@ -1,0 +1,41 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{phase:load}
+    ✗ 'p(95)<500' p(95)=24.15s
+
+    http_req_failed{phase:load}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2783    47.957412/s
+    checks_succeeded...: 100.00% 2783 out of 2783
+    checks_failed......: 0.00%   0 out of 2783
+
+    ✓ ответ по контракту
+
+    HTTP
+    http_req_duration..............: med=14.17s p(95)=24.14s max=27.26s avg=13.67s
+      { expected_response:true }...: med=14.17s p(95)=24.14s max=27.26s avg=13.67s
+      { phase:load }...............: med=14.26s p(95)=24.15s max=27.26s avg=13.78s
+    http_req_failed................: 0.00%  0 out of 2804
+      { phase:load }...............: 0.00%  0 out of 2783
+    http_reqs......................: 2804   48.31929/s
+
+    EXECUTION
+    dropped_iterations.............: 1057   18.214511/s
+    iteration_duration.............: med=14.26s p(95)=24.15s max=27.26s avg=13.78s
+    iterations.....................: 2783   47.957412/s
+    vus............................: 9      min=0         max=1310
+    vus_max........................: 1313   min=256       max=1313
+
+    NETWORK
+    data_received..................: 21 MB  357 kB/s
+    data_sent......................: 1.1 MB 19 kB/s
+
+
+
+time="2026-11-22T13:54:19+01:00" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"

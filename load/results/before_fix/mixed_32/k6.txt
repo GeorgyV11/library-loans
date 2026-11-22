@@ -1,0 +1,39 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{phase:load}
+    ✓ 'p(95)<500' p(95)=144.74ms
+
+    http_req_failed{phase:load}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 961     31.154584/s
+    checks_succeeded...: 100.00% 961 out of 961
+    checks_failed......: 0.00%   0 out of 961
+
+    ✓ ответ по контракту
+
+    HTTP
+    http_req_duration..............: med=17.24ms p(95)=144.68ms max=171.09ms avg=43.88ms
+      { expected_response:true }...: med=17.24ms p(95)=144.68ms max=171.09ms avg=43.88ms
+      { phase:load }...............: med=16.97ms p(95)=144.74ms max=171.09ms avg=44.08ms
+    http_req_failed................: 0.00%  0 out of 982
+      { phase:load }...............: 0.00%  0 out of 961
+    http_reqs......................: 982    31.835381/s
+
+    EXECUTION
+    iteration_duration.............: med=17.16ms p(95)=144.74ms max=171.09ms avg=44.25ms
+    iterations.....................: 961    31.154584/s
+    vus............................: 1      min=0        max=3 
+    vus_max........................: 64     min=64       max=64
+
+    NETWORK
+    data_received..................: 4.6 MB 150 kB/s
+    data_sent......................: 396 kB 13 kB/s
+
+
+
