@@ -1,0 +1,67 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{op:issue}
+    ✓ 'max>=0' max=247.44ms
+
+    http_req_duration{op:loan_card}
+    ✓ 'max>=0' max=204.82ms
+
+    http_req_duration{op:loans_filter}
+    ✓ 'max>=0' max=203.14ms
+
+    http_req_duration{op:loans_list}
+    ✓ 'max>=0' max=413.29ms
+
+    http_req_duration{op:reader_card}
+    ✓ 'max>=0' max=218.33ms
+
+    http_req_duration{op:return}
+    ✓ 'max>=0' max=295.26ms
+
+    http_req_duration{op:summary}
+    ✓ 'max>=0' max=190.79ms
+
+    http_req_duration{phase:load}
+    ✓ 'p(95)<500' p(95)=238.64ms
+
+    http_req_failed{phase:load}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 3841    123.869429/s
+    checks_succeeded...: 100.00% 3841 out of 3841
+    checks_failed......: 0.00%   0 out of 3841
+
+    ✓ ответ по контракту
+
+    HTTP
+    http_req_duration..............: med=32.09ms  p(95)=238.3ms  max=413.29ms avg=80.27ms 
+      { expected_response:true }...: med=32.09ms  p(95)=238.3ms  max=413.29ms avg=80.27ms 
+      { op:issue }.................: med=23.3ms   p(95)=124.23ms max=247.44ms avg=41.69ms 
+      { op:loan_card }.............: med=15.09ms  p(95)=103.85ms max=204.82ms avg=31.52ms 
+      { op:loans_filter }..........: med=31.21ms  p(95)=131.29ms max=203.14ms avg=47.77ms 
+      { op:loans_list }............: med=193.46ms p(95)=314.9ms  max=413.29ms avg=205.58ms
+      { op:reader_card }...........: med=21.29ms  p(95)=109.35ms max=218.33ms avg=37.06ms 
+      { op:return }................: med=8.95ms   p(95)=92.82ms  max=295.26ms avg=25.96ms 
+      { op:summary }...............: med=107.04ms p(95)=168.16ms max=190.79ms avg=114.43ms
+      { phase:load }...............: med=31.95ms  p(95)=238.64ms max=413.29ms avg=80.49ms 
+    http_req_failed................: 0.00%  0 out of 3862
+      { phase:load }...............: 0.00%  0 out of 3841
+    http_reqs......................: 3862   124.546664/s
+
+    EXECUTION
+    iteration_duration.............: med=32.09ms  p(95)=238.64ms max=413.29ms avg=80.68ms 
+    iterations.....................: 3841   123.869429/s
+    vus............................: 4      min=3         max=30 
+    vus_max........................: 256    min=256       max=256
+
+    NETWORK
+    data_received..................: 16 MB  522 kB/s
+    data_sent......................: 1.5 MB 50 kB/s
+
+
+

@@ -50,6 +50,8 @@ export const options = {
   thresholds: {
     'http_req_duration{phase:load}': ['p(95)<500'],
     'http_req_failed{phase:load}': ['rate<0.01'],
+    // разбивка по операциям - только чтобы k6 показал время каждой, порогом не является
+    ...Object.fromEntries(PROFILE.map(([op]) => [`http_req_duration{op:${op}}`, ['max>=0']])),
   },
   summaryTrendStats: ['med', 'p(95)', 'max', 'avg'],
 };

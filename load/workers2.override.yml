@@ -1,0 +1,8 @@
+# Опыт с настройкой (ДЗ 2): два рабочих процесса uvicorn по 5 соединений,
+# всего соединений с базой столько же, сколько обычно (10).
+#   docker compose -f docker-compose.yml -f load/workers2.override.yml up -d api
+services:
+  api:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+    environment:
+      DB_POOL_SIZE: 5
