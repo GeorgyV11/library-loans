@@ -1,4 +1,5 @@
--- Схема сервиса выдачи книг. Индексы сверх первичных ключей не создаются (ДЗ 1).
+-- Схема сервиса выдачи книг. В ДЗ 1 индексов сверх первичных ключей не было,
+-- в ДЗ 3 добавлен индекс под сортировку списка выдач.
 DROP SCHEMA IF EXISTS {schema} CASCADE;
 CREATE SCHEMA {schema};
 SET search_path TO {schema};
@@ -42,3 +43,7 @@ CREATE TABLE loan (
     returned_on date,
     issued_by   integer REFERENCES app_user (id)
 );
+
+-- ДЗ 3: список выдач сортируется по дате выдачи и номеру. С этим индексом база
+-- читает первые строки по порядку, а не сортирует всю таблицу.
+CREATE INDEX loan_issued_on_id_idx ON loan (issued_on DESC, id DESC);

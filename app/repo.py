@@ -41,7 +41,12 @@ def list_loans(db, page=1, size=20, status="all", reader=None):
         JOIN reader r ON r.id = l.reader_id
         WHERE {' AND '.join(where)}
     """
-    total = db.scalar(f"SELECT count(*) {base}", params)
+    if reader:
+        total = db.scalar(f"SELECT count(*) {base}", params)
+    else:
+        # без фильтра по читателю соединения число строк не меняют (внешние ключи
+        # обязательные), поэтому считаем только по таблице выдач
+        total = db.scalar(f"SELECT count(*) FROM loan l WHERE {where[0]}")
     rows = db.execute(
         f"""
         SELECT l.id, l.issued_on, l.due_on, l.returned_on,
