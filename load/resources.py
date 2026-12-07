@@ -27,13 +27,16 @@ def mib(s):
 
 def load_step(d):
     start, end = t((d / "start.txt").read_text()), t((d / "end.txt").read_text())
-    series = {"api": [], "db": []}
+    series = {"api": [], "db": [], "storage": []}
     for line in (d / "stats.csv").read_text(encoding="utf-8").splitlines():
         parts = line.split(";")
         if len(parts) != 4:
             continue
         ts, name, cpu, mem = parts
-        key = "api" if "api" in name else "db"
+        # с ДЗ 3 в проекте есть хранилище файлов, его строки в базу не складываем
+        key = next((k for k in series if f"-{k}-" in name), None)
+        if key is None:
+            continue
         series[key].append(((t(ts) - start).total_seconds(), float(cpu.rstrip("%")), mib(mem)))
     pg = []
     for line in (d / "pg.csv").read_text(encoding="utf-8").splitlines():

@@ -1,0 +1,131 @@
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/78768\": read tcp 127.0.0.1:61183->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/83494\": read tcp 127.0.0.1:61184->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?status=overdue&reader=%D0%9C%D0%BE%D1%80%D0%BE%D0%B7%D0%BE%D0%B2&size=20\": read tcp 127.0.0.1:61185->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/43192\": read tcp 127.0.0.1:61186->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?status=active&reader=%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2&size=20\": read tcp 127.0.0.1:61187->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/10091\": read tcp 127.0.0.1:61188->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61189->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61190->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61191->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/readers/1934\": read tcp 127.0.0.1:61192->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61193->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/62018\": read tcp 127.0.0.1:61194->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/71449\": read tcp 127.0.0.1:61195->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/82037\": read tcp 127.0.0.1:61196->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61197->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?status=active&reader=%D0%92%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2&size=20\": read tcp 127.0.0.1:61198->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61199->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?status=active&reader=%D0%92%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2&size=20\": read tcp 127.0.0.1:61200->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61201->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61202->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans/99733/return\": read tcp 127.0.0.1:61203->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?status=overdue&reader=%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2&size=20\": read tcp 127.0.0.1:61204->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/16879\": read tcp 127.0.0.1:61205->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/75994\": read tcp 127.0.0.1:61206->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/readers/2031\": read tcp 127.0.0.1:61207->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61208->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61209->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/25776\": read tcp 127.0.0.1:61210->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61211->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61212->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61213->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans/98914/return\": read tcp 127.0.0.1:61214->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans/99316/return\": read tcp 127.0.0.1:61215->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans/99842/return\": read tcp 127.0.0.1:61216->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/readers/392\": read tcp 127.0.0.1:61217->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans/97651/return\": read tcp 127.0.0.1:61218->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61219->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61220->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61221->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61222->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?status=active&reader=%D0%9B%D0%B5%D0%B1%D0%B5%D0%B4%D0%B5%D0%B2&size=20\": read tcp 127.0.0.1:61223->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61224->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/44887\": read tcp 127.0.0.1:61225->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/readers/1778\": read tcp 127.0.0.1:61226->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/86454\": read tcp 127.0.0.1:61227->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?status=active&reader=%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2&size=20\": read tcp 127.0.0.1:61228->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/readers/406\": read tcp 127.0.0.1:61229->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61230->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/935\": read tcp 127.0.0.1:61231->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61232->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61233->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/78762\": read tcp 127.0.0.1:61234->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/readers/1460\": read tcp 127.0.0.1:61235->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61236->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/17812\": read tcp 127.0.0.1:61237->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans\": read tcp 127.0.0.1:61238->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/8690\": read tcp 127.0.0.1:61239->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans/99894/return\": read tcp 127.0.0.1:61240->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans?page=1&size=20\": read tcp 127.0.0.1:61241->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Get \"http://localhost:8080/api/loans/93808\": read tcp 127.0.0.1:61242->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+time="2026-12-07T14:01:26+01:00" level=warning msg="Request Failed" error="Post \"http://localhost:8080/api/loans/98766/return\": read tcp 127.0.0.1:61243->127.0.0.1:8080: wsarecv: An existing connection was forcibly closed by the remote host."
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{op:issue}
+    ✓ 'max>=0' max=11.96s
+
+    http_req_duration{op:loan_card}
+    ✓ 'max>=0' max=12.08s
+
+    http_req_duration{op:loans_filter}
+    ✓ 'max>=0' max=11.98s
+
+    http_req_duration{op:loans_list}
+    ✓ 'max>=0' max=12.3s
+
+    http_req_duration{op:reader_card}
+    ✓ 'max>=0' max=12.04s
+
+    http_req_duration{op:return}
+    ✓ 'max>=0' max=12.15s
+
+    http_req_duration{op:summary}
+    ✓ 'max>=0' max=12.02s
+
+    http_req_duration{phase:load}
+    ✗ 'p(95)<500' p(95)=11.8s
+
+    http_req_failed{phase:load}
+    ✓ 'rate<0.01' rate=0.98%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6223   146.06599/s
+    checks_succeeded...: 99.01% 6162 out of 6223
+    checks_failed......: 0.98%  61 out of 6223
+
+    ✗ ответ по контракту
+      ↳  99% — ✓ 6162 / ✗ 61
+
+    HTTP
+    http_req_duration..............: med=7.31s p(95)=11.8s  max=12.3s  avg=7.05s
+      { expected_response:true }...: med=7.35s p(95)=11.8s  max=12.3s  avg=7.12s
+      { op:issue }.................: med=7.68s p(95)=11.68s max=11.96s avg=7.11s
+      { op:loan_card }.............: med=7.13s p(95)=11.79s max=12.08s avg=6.91s
+      { op:loans_filter }..........: med=7.12s p(95)=11.74s max=11.98s avg=6.94s
+      { op:loans_list }............: med=7.35s p(95)=11.92s max=12.3s  avg=7.15s
+      { op:reader_card }...........: med=7.36s p(95)=11.72s max=12.04s avg=7.12s
+      { op:return }................: med=7.8s  p(95)=11.8s  max=12.15s avg=7.22s
+      { op:summary }...............: med=9.05s p(95)=11.9s  max=12.02s avg=7.72s
+      { phase:load }...............: med=7.33s p(95)=11.8s  max=12.3s  avg=7.08s
+    http_req_failed................: 0.97%  61 out of 6244
+      { phase:load }...............: 0.98%  61 out of 6223
+    http_reqs......................: 6244   146.558902/s
+
+    EXECUTION
+    dropped_iterations.............: 1457   34.198642/s
+    iteration_duration.............: med=7.33s p(95)=11.8s  max=12.3s  avg=7.08s
+    iterations.....................: 6223   146.06599/s
+    vus............................: 88     min=22         max=1926
+    vus_max........................: 1965   min=512        max=1965
+
+    NETWORK
+    data_received..................: 26 MB  616 kB/s
+    data_sent......................: 2.5 MB 59 kB/s
+
+
+
+time="2026-12-07T14:01:39+01:00" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"

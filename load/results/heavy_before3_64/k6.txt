@@ -1,0 +1,68 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{op:issue}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{op:loan_card}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{op:loans_filter}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{op:loans_list}
+    ✓ 'max>=0' max=2.12s
+
+    http_req_duration{op:reader_card}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{op:return}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{op:summary}
+    ✓ 'max>=0' max=0s
+
+    http_req_duration{phase:load}
+    ✗ 'p(95)<500' p(95)=1.97s
+
+    http_req_failed{phase:load}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1920    58.627394/s
+    checks_succeeded...: 100.00% 1920 out of 1920
+    checks_failed......: 0.00%   0 out of 1920
+
+    ✓ ответ по контракту
+
+    HTTP
+    http_req_duration..............: med=899.24ms p(95)=1.97s max=2.12s avg=984.22ms
+      { expected_response:true }...: med=899.24ms p(95)=1.97s max=2.12s avg=984.22ms
+      { op:issue }.................: med=0s       p(95)=0s    max=0s    avg=0s      
+      { op:loan_card }.............: med=0s       p(95)=0s    max=0s    avg=0s      
+      { op:loans_filter }..........: med=0s       p(95)=0s    max=0s    avg=0s      
+      { op:loans_list }............: med=903.89ms p(95)=1.97s max=2.12s avg=994.65ms
+      { op:reader_card }...........: med=0s       p(95)=0s    max=0s    avg=0s      
+      { op:return }................: med=0s       p(95)=0s    max=0s    avg=0s      
+      { op:summary }...............: med=0s       p(95)=0s    max=0s    avg=0s      
+      { phase:load }...............: med=903.89ms p(95)=1.97s max=2.12s avg=994.65ms
+    http_req_failed................: 0.00%  0 out of 1941
+      { phase:load }...............: 0.00%  0 out of 1920
+    http_reqs......................: 1941   59.268631/s
+
+    EXECUTION
+    iteration_duration.............: med=903.89ms p(95)=1.97s max=2.12s avg=994.82ms
+    iterations.....................: 1920   58.627394/s
+    vus............................: 43     min=11        max=120
+    vus_max........................: 128    min=128       max=128
+
+    NETWORK
+    data_received..................: 15 MB  443 kB/s
+    data_sent......................: 756 kB 23 kB/s
+
+
+
+time="2026-12-07T14:09:16+01:00" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"
