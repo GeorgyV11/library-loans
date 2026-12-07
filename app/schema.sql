@@ -44,6 +44,19 @@ CREATE TABLE loan (
     issued_by   integer REFERENCES app_user (id)
 );
 
+-- Файлы книг: обложки и сканы (ДЗ 3). Пока байты лежат прямо в базе.
+CREATE TABLE book_file (
+    id           serial PRIMARY KEY,
+    book_id      integer NOT NULL REFERENCES book (id),
+    kind         text NOT NULL CHECK (kind IN ('cover', 'scan')),
+    filename     text NOT NULL,
+    content_type text NOT NULL,
+    size         integer NOT NULL,
+    sha256       text NOT NULL,
+    content      bytea NOT NULL
+);
+CREATE INDEX book_file_book_idx ON book_file (book_id);
+
 -- ДЗ 3: список выдач сортируется по дате выдачи и номеру. С этим индексом база
 -- читает первые строки по порядку, а не сортирует всю таблицу.
 CREATE INDEX loan_issued_on_id_idx ON loan (issued_on DESC, id DESC);

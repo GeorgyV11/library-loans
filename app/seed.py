@@ -1,10 +1,13 @@
-"""Наполнение базы: python -m app.seed small|work
+"""Наполнение базы: python -m app.seed small|work, файлы книг: python -m app.seed files
 
 Воспроизводимо: генератор случайных чисел с фиксированным зерном и фиксированная
 опорная дата, поэтому повторный запуск даёт те же строки. Схема пересоздаётся.
 """
+import hashlib
 import random
+import struct
 import sys
+import zlib
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -127,7 +130,66 @@ def main(size):
             print(f"  {table:<9} {n}")
 
 
+# ---- ДЗ 3: тестовый набор файлов книг (обложки и сканы)
+# В ДЗ 2 файлов в сервисе не было, поэтому набор генерируется: обложки - PNG с
+# цветным шумом (сжимаются плохо, как фотографии), сканы - файлы со случайным
+# содержимым под видом PDF. Зерно своё, повторный запуск даёт те же байты.
+FILES_SEED = 2027
+N_COVERS = 100     # обложки у книг 1..100
+N_SCANS = 20       # сканы у книг 1..20
+
+
+def make_png(width, height, rnd):
+    base = [rnd.randint(60, 200) for _ in range(3)]
+    tables = [bytes(min(255, max(0, c - 40 + v * 80 // 255)) for v in range(256)) for c in base]
+    raw = bytearray()
+    for _ in range(height):
+        row = bytearray(width * 3)
+        for ch in range(3):
+            row[ch::3] = rnd.randbytes(width).translate(tables[ch])
+        raw += b"\x00" + row
+
+    def chunk(kind, data):
+        body = kind + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
+
+    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+            + chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + chunk(b"IEND", b""))
+
+
+def make_scan(rnd):
+    size = rnd.randint(1_500_000, 2_500_000)
+    return b"%PDF-1.4\n% test scan\n" + rnd.randbytes(size) + b"\n%%EOF\n"
+
+
+def load_files():
+    rnd = random.Random(FILES_SEED)
+    rows = []
+    for book_id in range(1, N_COVERS + 1):
+        data = make_png(240, 340, rnd)
+        rows.append((book_id, "cover", f"cover_{book_id}.png", "image/png", data))
+    for book_id in range(1, N_SCANS + 1):
+        data = make_scan(rnd)
+        rows.append((book_id, "scan", f"scan_{book_id}.pdf", "application/pdf", data))
+    with psycopg.connect(settings.database_url) as conn:
+        conn.execute(f"SET search_path TO {settings.db_schema}")
+        conn.execute("TRUNCATE book_file RESTART IDENTITY")
+        with conn.cursor() as cur:
+            cur.executemany(
+                """INSERT INTO book_file (book_id, kind, filename, content_type, size, sha256, content)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+                [(b, k, n, t, len(d), hashlib.sha256(d).hexdigest(), d) for b, k, n, t, d in rows],
+            )
+        conn.commit()
+        n, total = conn.execute("SELECT count(*), sum(size) FROM book_file").fetchone()
+        print(f"файлы книг: {n} шт., {total} байт (обложек {N_COVERS}, сканов {N_SCANS})")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in SIZES:
-        sys.exit("использование: python -m app.seed small|work")
-    main(sys.argv[1])
+    if len(sys.argv) == 2 and sys.argv[1] == "files":
+        load_files()
+    elif len(sys.argv) == 2 and sys.argv[1] in SIZES:
+        main(sys.argv[1])
+    else:
+        sys.exit("использование: python -m app.seed small|work|files")

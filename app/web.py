@@ -118,3 +118,14 @@ def summary(request: Request, db=Depends(get_db)):
     if r := need_login(request):
         return r
     return page(request, "summary.html", s=repo.summary(db))
+
+
+@router.get("/books/{book_id}", response_class=HTMLResponse)
+def book(request: Request, book_id: int, db=Depends(get_db)):
+    if r := need_login(request):
+        return r
+    try:
+        data = repo.get_book(db, book_id)
+    except repo.NotFound:
+        return page(request, "error.html", message="Книга не найдена")
+    return page(request, "book.html", book=data)

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<h2>{{ book.title }}</h2>
+{% set covers = book.files | selectattr("kind", "equalto", "cover") | list %}
+<div style="display:flex; gap:24px; align-items:flex-start">
+  <div>
+    {% if covers %}
+      <img src="/api/files/{{ covers[0].id }}" alt="обложка" style="width:220px; border:1px solid #ccc">
+    {% else %}
+      <p class="muted">обложки нет</p>
+    {% endif %}
+  </div>
+  <table style="width:auto">
+    <tr><th>Автор</th><td>{{ book.author }}</td></tr>
+    <tr><th>Год</th><td>{{ book.year }}</td></tr>
+    <tr><th>ISBN</th><td>{{ book.isbn }}</td></tr>
+    <tr><th>Экземпляров</th><td>{{ book.copies }}</td></tr>
+    <tr><th>Файлы</th><td>
+      {% for f in book.files %}
+        <a href="/api/files/{{ f.id }}">{{ f.filename }}</a> ({{ f.kind }}, {{ (f.size / 1024) | round(1) }} КБ)<br>
+      {% else %}
+        <span class="muted">нет</span>
+      {% endfor %}
+    </td></tr>
+  </table>
+</div>
+{% endblock %}

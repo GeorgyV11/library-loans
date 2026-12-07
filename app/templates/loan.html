@@ -4,7 +4,7 @@
 <h2>Выдача № {{ loan.id }}</h2>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 <table>
-  <tr><th>Книга</th><td>{{ loan.book.title }} — {{ loan.book.author }}, {{ loan.book.year }} (ISBN {{ loan.book.isbn }})</td></tr>
+  <tr><th>Книга</th><td><a href="/books/{{ loan.book.id }}">{{ loan.book.title }}</a> — {{ loan.book.author }}, {{ loan.book.year }} (ISBN {{ loan.book.isbn }})</td></tr>
   <tr><th>Экземпляр</th><td>{{ loan.copy.inventory_no }}, полка {{ loan.copy.shelf }}</td></tr>
   <tr><th>Читатель</th><td><a href="/readers/{{ loan.reader.id }}">{{ loan.reader.full_name }}</a>, {{ loan.reader.email }} · на руках: {{ loan.reader.loans_on_hand }}</td></tr>
   <tr><th>Выдана</th><td>{{ loan.issued_on }}{% if loan.issued_by %} ({{ loan.issued_by }}){% endif %}</td></tr>

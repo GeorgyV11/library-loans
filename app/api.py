@@ -2,7 +2,7 @@
 from datetime import date
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, Response, UploadFile
 from pydantic import BaseModel
 
 from . import repo
@@ -99,3 +99,32 @@ def reader(
 @router.get("/summary")
 def summary(user=Depends(current_user), db=Depends(get_db)):
     return repo.summary(db)
+
+
+@router.get("/books/{book_id}")
+def book(book_id: int, user=Depends(current_user), db=Depends(get_db)):
+    try:
+        return repo.get_book(db, book_id)
+    except repo.NotFound as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@router.get("/files/{file_id}")
+def download(file_id: int, user=Depends(current_user), db=Depends(get_db)):
+    try:
+        f = repo.get_file(db, file_id)
+    except repo.NotFound as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    return Response(bytes(f["content"]), media_type=f["content_type"],
+                    headers={"Content-Disposition": f'inline; filename="{f["filename"]}"'})
+
+
+@router.post("/books/{book_id}/files", status_code=201)
+def upload(book_id: int, kind: Literal["cover", "scan"] = Form(...), file: UploadFile = File(...),
+           user=Depends(current_user), db=Depends(get_db)):
+    data = file.file.read()
+    try:
+        return repo.add_file(db, book_id, kind, file.filename or "file",
+                             file.content_type or "application/octet-stream", data)
+    except repo.NotFound as e:
+        raise HTTPException(status_code=404, detail=str(e))

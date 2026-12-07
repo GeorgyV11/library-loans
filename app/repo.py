@@ -1,4 +1,5 @@
 """Операции сервиса поверх базы данных. Ими пользуются и API, и HTML-страницы."""
+import hashlib
 from datetime import date
 
 from . import rules
@@ -183,3 +184,36 @@ def summary(db, top=10):
         "overdue_share": round(overdue / on_hand, 4) if on_hand else 0.0,
         "top_books": top_books,
     }
+
+
+FILE_FIELDS = "id, book_id, kind, filename, content_type, size, sha256"
+
+
+def get_book(db, book_id):
+    book = db.one("SELECT * FROM book WHERE id = %s", (book_id,))
+    if book is None:
+        raise NotFound("книга не найдена")
+    files = db.execute(
+        f"SELECT {FILE_FIELDS} FROM book_file WHERE book_id = %s ORDER BY kind, id", (book_id,)
+    )
+    copies = db.scalar("SELECT count(*) FROM copy WHERE book_id = %s", (book_id,))
+    return {**book, "copies": copies, "files": files}
+
+
+def get_file(db, file_id):
+    row = db.one(f"SELECT {FILE_FIELDS}, content FROM book_file WHERE id = %s", (file_id,))
+    if row is None:
+        raise NotFound("файл не найден")
+    return row
+
+
+def add_file(db, book_id, kind, filename, content_type, data):
+    if db.one("SELECT id FROM book WHERE id = %s", (book_id,)) is None:
+        raise NotFound("книга не найдена")
+    row = db.one(
+        f"""INSERT INTO book_file (book_id, kind, filename, content_type, size, sha256, content)
+            VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING {FILE_FIELDS}""",
+        (book_id, kind, filename, content_type, len(data), hashlib.sha256(data).hexdigest(), data),
+    )
+    db.conn.commit()
+    return row
