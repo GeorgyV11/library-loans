@@ -3,9 +3,10 @@ from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, Response, UploadFile
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 
-from . import repo
+from . import repo, storage
 from .auth import authenticate, current_user
 from .db import get_db
 from .rules import IssueRefused
@@ -115,6 +116,9 @@ def download(file_id: int, user=Depends(current_user), db=Depends(get_db)):
         f = repo.get_file(db, file_id)
     except repo.NotFound as e:
         raise HTTPException(status_code=404, detail=str(e))
+    if f["object_key"]:
+        # файл в хранилище: отдаём перенаправление на подписанную ссылку
+        return RedirectResponse(storage.link(f["object_key"]), status_code=302)
     return Response(bytes(f["content"]), media_type=f["content_type"],
                     headers={"Content-Disposition": f'inline; filename="{f["filename"]}"'})
 

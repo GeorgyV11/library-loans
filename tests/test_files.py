@@ -1,5 +1,7 @@
-"""Файлы книг (ДЗ 3): загрузка, скачивание тех же байтов, доступ только после входа."""
+"""Файлы книг (ДЗ 3): загрузка в хранилище, скачивание тех же байтов, доступ только после входа."""
 import hashlib
+
+from app import storage
 
 
 def test_file_download_requires_authorization(client):
@@ -14,10 +16,14 @@ def test_upload_and_download_same_bytes(client, authorized_client):
     info = r.json()
     assert info["size"] == len(data)
     assert info["sha256"] == hashlib.sha256(data).hexdigest()
+    assert info["object_key"] == f"books/1/{info['id']}-test.pdf"
 
-    r = authorized_client.get(f"/api/files/{info['id']}")
-    assert r.status_code == 200
-    assert hashlib.sha256(r.content).hexdigest() == info["sha256"]
+    # сервис отдаёт перенаправление на подписанную ссылку в хранилище
+    r = authorized_client.get(f"/api/files/{info['id']}", follow_redirects=False)
+    assert r.status_code == 302
+    assert info["object_key"] in r.headers["location"]
+    assert "X-Amz-Signature" in r.headers["location"]
+    assert hashlib.sha256(storage.read(info["object_key"])).hexdigest() == info["sha256"]
 
 
 def test_book_card_lists_files(client, authorized_client):

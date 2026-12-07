@@ -3,6 +3,7 @@
 import os
 
 os.environ["DB_SCHEMA"] = "georgii_valiaikin_test"
+os.environ["S3_BUCKET"] = "georgii-valiaikin-test"
 
 import pytest
 from fastapi.testclient import TestClient

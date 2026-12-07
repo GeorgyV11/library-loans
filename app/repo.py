@@ -1,8 +1,9 @@
 """Операции сервиса поверх базы данных. Ими пользуются и API, и HTML-страницы."""
 import hashlib
 from datetime import date
+from pathlib import PurePosixPath
 
-from . import rules
+from . import rules, storage
 
 STATUSES = ("all", "active", "overdue", "returned")
 
@@ -186,7 +187,7 @@ def summary(db, top=10):
     }
 
 
-FILE_FIELDS = "id, book_id, kind, filename, content_type, size, sha256"
+FILE_FIELDS = "id, book_id, kind, filename, content_type, size, sha256, object_key"
 
 
 def get_book(db, book_id):
@@ -210,10 +211,15 @@ def get_file(db, file_id):
 def add_file(db, book_id, kind, filename, content_type, data):
     if db.one("SELECT id FROM book WHERE id = %s", (book_id,)) is None:
         raise NotFound("книга не найдена")
+    # новый файл сразу идёт в хранилище, в базу пишется только ключ
+    filename = PurePosixPath(filename.replace("\\", "/")).name or "file"
+    file_id = db.scalar("SELECT nextval(pg_get_serial_sequence('book_file', 'id'))")
+    key = storage.object_key(book_id, file_id, filename)
+    storage.put(key, data, content_type)
     row = db.one(
-        f"""INSERT INTO book_file (book_id, kind, filename, content_type, size, sha256, content)
-            VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING {FILE_FIELDS}""",
-        (book_id, kind, filename, content_type, len(data), hashlib.sha256(data).hexdigest(), data),
+        f"""INSERT INTO book_file (id, book_id, kind, filename, content_type, size, sha256, object_key)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s) RETURNING {FILE_FIELDS}""",
+        (file_id, book_id, kind, filename, content_type, len(data), hashlib.sha256(data).hexdigest(), key),
     )
     db.conn.commit()
     return row

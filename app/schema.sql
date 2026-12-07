@@ -44,7 +44,8 @@ CREATE TABLE loan (
     issued_by   integer REFERENCES app_user (id)
 );
 
--- Файлы книг: обложки и сканы (ДЗ 3). Пока байты лежат прямо в базе.
+-- Файлы книг: обложки и сканы (ДЗ 3). Байты лежат либо в базе (content),
+-- либо в объектном хранилище, тогда в object_key ключ объекта.
 CREATE TABLE book_file (
     id           serial PRIMARY KEY,
     book_id      integer NOT NULL REFERENCES book (id),
@@ -53,7 +54,9 @@ CREATE TABLE book_file (
     content_type text NOT NULL,
     size         integer NOT NULL,
     sha256       text NOT NULL,
-    content      bytea NOT NULL
+    content      bytea,
+    object_key   text,
+    CHECK (content IS NOT NULL OR object_key IS NOT NULL)
 );
 CREATE INDEX book_file_book_idx ON book_file (book_id);
 

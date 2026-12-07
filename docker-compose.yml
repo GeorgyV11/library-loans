@@ -24,6 +24,11 @@ services:
       DB_SCHEMA: georgii_valiaikin
       DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
       SECRET_KEY: ${SECRET_KEY:-changeme}
+      S3_ENDPOINT: storage:9000
+      S3_PUBLIC_ENDPOINT: localhost:${S3_PORT:-29000}
+      S3_ACCESS_KEY: library
+      S3_SECRET_KEY: ${S3_PASSWORD:-changeme123}
+      S3_BUCKET: georgii-valiaikin-files
     ports:
       - "${APP_PORT:-8080}:8000"
     volumes:
@@ -32,6 +37,26 @@ services:
       - SYS_PTRACE   # py-spy снимает профиль процесса uvicorn
     depends_on:
       db: {condition: service_healthy}
+      storage: {condition: service_healthy}
+
+  # объектное хранилище для обложек и сканов (ДЗ 3), совместимо с S3
+  storage:
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: library
+      MINIO_ROOT_PASSWORD: ${S3_PASSWORD:-changeme123}
+    ports:
+      - "${S3_PORT:-29000}:9000"
+      - "${S3_UI_PORT:-29001}:9001"
+    volumes:
+      - s3-data:/data
+    healthcheck:
+      test: ["CMD", "mcli", "ready", "local"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 
 volumes:
   db-data:
+  s3-data:

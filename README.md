@@ -39,6 +39,9 @@
 | APP_PORT      | порт сервиса на машине                   | 8080       |
 | DB_PORT       | порт PostgreSQL на машине                | 25432      |
 | DB_POOL_SIZE  | размер пула соединений к базе            | 10         |
+| S3_PASSWORD   | пароль хранилища файлов (пользователь library) | changeme123 |
+| S3_PORT       | порт хранилища на машине                 | 29000      |
+| S3_UI_PORT    | порт консоли хранилища                   | 29001      |
 
 База данных и схема называются `georgii_valiaikin`, проект Compose — тоже.
 
@@ -118,6 +121,21 @@
 добавлено `cap_add: SYS_PTRACE`):
 
     docker compose exec api py-spy record --pid 1 --duration 20 --format raw -o load/results/profile.txt
+
+## Файлы книг (ДЗ 3)
+
+У книги могут быть обложка и сканы. Байты лежат в объектном хранилище
+(сервис `storage`, совместим с S3), в таблице `book_file` хранится ключ объекта.
+Тестовый набор (100 обложек PNG и 20 сканов) сначала кладётся в базу, потом
+переносится:
+
+    docker compose exec api python -m app.seed files
+    docker compose exec api python -m app.move_files
+
+Перенос сверяет каждый файл по SHA-256 после записи и только потом очищает байты
+в базе. Карточка книги: http://localhost:8080/books/1. Консоль хранилища:
+http://localhost:29001 (логин `library`, пароль из `S3_PASSWORD`). Время скачивания
+одного файла до последнего байта: `bash load/file_timing.sh 101 20`.
 
 ## Программный интерфейс
 

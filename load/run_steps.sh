@@ -4,6 +4,7 @@
 #
 #   load/run_steps.sh mixed "2 4 8 16 32"
 #   load/run_steps.sh heavy "1 2 4 8"
+#   FILES=1 load/run_steps.sh mixed "2 4"   # с файлами книг в хранилище (ДЗ 3)
 #
 # Результаты: load/results/<сценарий>_<частота>/ (summary.json, stats.csv, pg.csv, api.log)
 set -u
@@ -23,6 +24,10 @@ for RATE in $RATES; do
   echo "=== $SCENARIO, $RATE запр/с -> $DIR"
 
   docker compose exec -T api python -m app.seed work > "$DIR/seed.txt"
+  if [ "${FILES:-0}" = 1 ]; then   # ДЗ 3: тот же набор файлов книг, перенесённый в хранилище
+    docker compose exec -T api python -m app.seed files >> "$DIR/seed.txt"
+    docker compose exec -T api python -m app.move_files >> "$DIR/seed.txt"
+  fi
   sleep 15   # процессор возвращается к простою после наполнения
 
   STOP="$DIR/.stop"
